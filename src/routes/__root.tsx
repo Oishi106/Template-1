@@ -77,7 +77,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Alex Carter — Full-Stack Developer & UI Engineer" },
+      { title: "Portfolio" },
       { name: "description", content: "Portfolio of Alex Carter — a full-stack developer crafting fast, elegant web experiences with React, Next.js, and Node.js." },
       { name: "author", content: "Alex Carter" },
       { name: "theme-color", content: "#0f0b1f" },

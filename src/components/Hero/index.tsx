@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { ArrowDown, Download, Github, Linkedin, Mail, Twitter, Sparkles } from "lucide-react";
+import { ArrowDown, Download, Github, Linkedin, Mail, Twitter, Sparkles, Facebook } from "lucide-react";
 import portrait from "@/assets/portrait.jpg";
 
 const roles = [
@@ -43,7 +43,7 @@ function useTyping(words: string[], speed = 80, pause = 1400) {
 const socials = [
   { href: "https://github.com", label: "GitHub", Icon: Github },
   { href: "https://linkedin.com", label: "LinkedIn", Icon: Linkedin },
-  { href: "https://twitter.com", label: "Twitter", Icon: Twitter },
+  { href: "https://facebook.com", label: "Facebook", Icon: Facebook },
   { href: "mailto:hello@alex.dev", label: "Email", Icon: Mail },
 ];
 

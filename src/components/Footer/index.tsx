@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowUp, Github, Linkedin, Twitter, Mail, Code2 } from "lucide-react";
+import { ArrowUp, Github, Linkedin, Twitter, Mail, Code2, Facebook } from "lucide-react";
 
 const links = [
   { href: "#home", label: "Home" },
@@ -13,7 +13,7 @@ const links = [
 const socials = [
   { href: "https://github.com", label: "GitHub", Icon: Github },
   { href: "https://linkedin.com", label: "LinkedIn", Icon: Linkedin },
-  { href: "https://twitter.com", label: "Twitter", Icon: Twitter },
+  { href: "https://facebook.com", label: "Facebook", Icon: Facebook },
   { href: "mailto:hello@alex.dev", label: "Email", Icon: Mail },
 ];
 
@@ -83,7 +83,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:flex-row">
-          <p>© {new Date().getFullYear()} Alex Carter. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Blueprint. All rights reserved.</p>
           <p>Built with React, Tailwind CSS & Motion.</p>
         </div>
       </div>

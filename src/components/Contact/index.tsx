@@ -1,17 +1,56 @@
 import { useState, type FormEvent } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Mail, MapPin, Phone, Send, Check, Github, Linkedin, Twitter } from "lucide-react";
+import { Mail, MapPin, Phone, Send, Check, Github, Linkedin, Facebook } from "lucide-react";
 
 const info = [
-  { icon: Mail, label: "Email", value: "hello@alex.dev", href: "mailto:hello@alex.dev" },
-  { icon: Phone, label: "Phone", value: "+1 (555) 010-2288", href: "tel:+15550102288" },
-  { icon: MapPin, label: "Location", value: "San Francisco, CA", href: "#" },
+  {
+    icon: Mail,
+    label: "Email",
+    value: "hello@alex.dev",
+    href: "mailto:hello@alex.dev",
+    color: "from-pink-500 to-rose-500",
+  },
+  {
+    icon: Phone,
+    label: "Phone",
+    value: "+1 (555) 010-2288",
+    href: "tel:+15550102288",
+    color: "from-amber-500 to-orange-500",
+  },
+  {
+    icon: MapPin,
+    label: "Location",
+    value: "San Francisco, CA",
+    href: "#",
+    color: "from-emerald-500 to-teal-500",
+  },
 ];
 
 const socials = [
-  { href: "https://github.com", label: "GitHub", Icon: Github },
-  { href: "https://linkedin.com", label: "LinkedIn", Icon: Linkedin },
-  { href: "https://twitter.com", label: "Twitter", Icon: Twitter },
+  {
+    href: "https://facebook.com",
+    label: "Facebook",
+    Icon: Facebook,
+    color: "hover:bg-[#1877F2] hover:border-[#1877F2]",
+  },
+  {
+    href: "https://github.com",
+    label: "GitHub",
+    Icon: Github,
+    color: "hover:bg-cyan-700 hover:border-cyan-700",
+  },
+  {
+    href: "mailto:hello@alex.dev",
+    label: "Email",
+    Icon: Mail,
+    color: "hover:bg-rose-500 hover:border-rose-500",
+  },
+  {
+    href: "https://linkedin.com",
+    label: "LinkedIn",
+    Icon: Linkedin,
+    color: "hover:bg-[#0A66C2] hover:border-[#0A66C2]",
+  },
 ];
 
 export default function Contact() {
@@ -21,7 +60,6 @@ export default function Contact() {
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
-    // Frontend-only: simulate send
     setTimeout(() => {
       setLoading(false);
       setSent(true);
@@ -31,8 +69,12 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
+    <section id="contact" className="relative overflow-hidden py-24 sm:py-32">
+      {/* decorative color glow */}
+      <div className="pointer-events-none absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-gradient-to-br from-fuchsia-500/25 via-purple-500/20 to-transparent blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 right-1/4 h-72 w-72 rounded-full bg-gradient-to-br from-cyan-500/20 via-blue-500/15 to-transparent blur-3xl" />
+
+      <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -58,20 +100,22 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.6 }}
-            className="glass rounded-2xl p-6 sm:p-8"
+            className="glass rounded-2xl border border-primary/10 p-6 sm:p-8"
           >
             <h3 className="text-lg font-semibold">Get in touch</h3>
             <p className="mt-2 text-sm text-muted-foreground">
               Prefer email? Any of these channels work — I usually reply within a day.
             </p>
             <ul className="mt-6 space-y-4">
-              {info.map(({ icon: Icon, label, value, href }) => (
+              {info.map(({ icon: Icon, label, value, href, color }) => (
                 <li key={label}>
                   <a
                     href={href}
-                    className="group flex items-center gap-3 rounded-xl border border-border/70 bg-secondary/40 p-3 transition-colors hover:border-primary/50"
+                    className="group flex items-center gap-3 rounded-xl border border-border/70 bg-secondary/40 p-3 transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-elegant"
                   >
-                    <span className="grid h-10 w-10 place-items-center rounded-lg bg-primary/15 text-primary">
+                    <span
+                      className={`grid h-10 w-10 place-items-center rounded-lg bg-gradient-to-br ${color} text-white shadow-sm`}
+                    >
                       <Icon className="h-4 w-4" />
                     </span>
                     <div>
@@ -88,15 +132,15 @@ export default function Contact() {
               <div className="text-xs uppercase tracking-widest text-muted-foreground">
                 Follow
               </div>
-              <ul className="mt-3 flex items-center gap-2">
-                {socials.map(({ href, label, Icon }) => (
+              <ul className="mt-3 flex items-center gap-3">
+                {socials.map(({ href, label, Icon, color }) => (
                   <li key={label}>
                     <a
                       href={href}
                       target="_blank"
                       rel="noreferrer"
                       aria-label={label}
-                      className="grid h-10 w-10 place-items-center rounded-full border border-border bg-secondary/60 text-muted-foreground transition-all hover:-translate-y-0.5 hover:text-foreground"
+                      className={`grid h-11 w-11 place-items-center rounded-full border border-border bg-secondary/60 text-muted-foreground transition-all hover:-translate-y-1 hover:text-white hover:shadow-elegant ${color}`}
                     >
                       <Icon className="h-4 w-4" />
                     </a>
@@ -113,7 +157,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="glass relative rounded-2xl p-6 sm:p-8"
+            className="glass relative rounded-2xl border border-primary/10 p-6 sm:p-8"
           >
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label="Name" name="name" placeholder="Your full name" required />
